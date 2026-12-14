@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scotland Yard · Fascicolo «La Regista Misteriosa»</title>
+    <style>
+        /* Palette dark mode in stile dossier investigativo */
+        :root {
+            --bg-main: #090d16;
+            --bg-panel: #0f1624;
+            --bg-card: #151f32;
+            --bg-input: #0b101b;
+            --border-subtle: #23324d;
+            --border-accent: rgba(245, 158, 11, 0.42);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.14);
+            --sky: #38bdf8;
+            --sky-soft: rgba(56, 189, 248, 0.14);
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.14);
+            --rose: #fb7185;
+            --rose-soft: rgba(251, 113, 133, 0.14);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: var(--bg-main);
+            background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Intestazione superiore */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(15, 22, 36, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .emblem-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--amber-soft);
+            border: 1px solid var(--border-accent);
+            color: var(--amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-meta {
+            min-width: 0;
+        }
+
+        .brand-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--amber);
+            font-weight: 600;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+        }
+
+        .brand-title {
+            margin: 2px 0 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (min-width: 640px) {
+            .brand-title {
+                font-size: 16px;
+            }
+        }
+
+        .brand-title span {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .progress-chip {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .progress-chip {
+                display: inline-flex;
+            }
+        }
+
+        .progress-chip .lbl {
+            color: var(--text-secondary);
+        }
+
+        .progress-chip .val {
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.08s ease;
+            color: var(--text-primary);
+            background: var(--bg-card);
+            padding: 9px 14px;
+        }
+
+        .btn:hover {
+            background: #1d2b44;
+        }
+
+        .btn:active {
+            transform: scale(0.99);
+        }
+
+        .btn-amber {
+            background: var(--amber);
+            color: #090d16;
+            border-color: var(--amber);
+        }
+
+        .btn-amber:hover {
+            background: #fbbf24;
+            border-color: #fbbf24;
+        }
+
+        .btn-sky {
+            background: var(--sky);
+            color: #090d16;
+            border-color: var(--sky);
+        }
+
+        .btn-sky:hover {
+            background: #7dd3fc;
+            border-color: #7dd3fc;
+        }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: #090d16;
+            border-color: var(--emerald);
+        }
+
+        .btn-emerald:hover {
+            background: #6ee7b7;
+            border-color: #6ee7b7;
+        }
+
+        .btn-danger-soft {
+            background: var(--rose-soft);
+            color: #fecdd3;
+            border-color: rgba(251, 113, 133, 0.4);
+        }
+
+        .btn-danger-soft:hover {
+            background: rgba(251, 113, 133, 0.24);
+        }
+
+        .btn-sky-soft {
+            background: var(--sky-soft);
+            color: #bae6fd;
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-sky-soft:hover {
+            background: rgba(56, 189, 248, 0.24);
+        }
+
+        /* Barra dei due canali operativi */
+        .channel-nav {
+            background: rgba(15, 22, 36, 0.72);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .channel-nav-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .channel-nav-inner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .channel-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .channel-tabs {
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        .case-status-line {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+            padding-left: 2px;
+        }
+
+        /* Griglia principale */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding-top: 16px;
+            padding-bottom: 28px;
+            align-items: start;
+        }
+
+        @media (min-width: 1024px) {
+            .workspace-grid {
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+            }
+
+            .col-chat {
+                grid-column: span 7 / span 7;
+            }
+
+            .col-side {
+                grid-column: span 5 / span 5;
+            }
+        }
+
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .panel-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .panel-title {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+        }
+
+        .panel-subtitle {
+            margin: 2px 0 0;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .online-badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: var(--bg-main);
+            color: #fcd34d;
+            border: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: var(--emerald);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* Area messaggi chat */
+        .chat-stream {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: 360px;
+            max-height: 58vh;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 1024px) {
+            .chat-stream {
+                max-height: 62vh;
+            }
+        }
+
+        .msg-bubble {
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            padding: 12px 14px;
+            max-width: 92%;
+            margin-right: auto;
+        }
+
+        @media (min-width: 640px) {
+            .msg-bubble {
+                max-width: 85%;
+            }
+        }
+
+        .msg-bubble.role-user {
+            margin-left: auto;
+            margin-right: 0;
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.42);
+            max-width: 88%;
+        }
+
+        .msg-bubble.role-keyword {
+            background: rgba(56, 189, 248, 0.11);
+            border-color: rgba(56, 189, 248, 0.38);
+        }
+
+        .msg-bubble.role-milestone {
+            background: rgba(52, 211, 153, 0.11);
+            border-color: rgba(52, 211, 153, 0.42);
+        }
+
+        .msg-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+        }
+
+        .msg-sender {
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--amber);
+        }
+
+        .role-user .msg-sender {
+            color: #fcd34d;
+        }
+
+        .role-keyword .msg-sender {
+            color: #7dd3fc;
+        }
+
+        .role-milestone .msg-sender {
+            color: #6ee7b7;
+        }
+
+        .msg-time {
+            color: var(--text-muted);
+        }
+
+        .msg-body {
+            font-size: 13px;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        @media (min-width: 640px) {
+            .msg-body {
+                font-size: 14px;
+            }
+        }
+
+        /* Riquadro SVG Rail Fence privo di lettere */
+        .railfence-box {
+            margin-top: 12px;
+            border-radius: 12px;
+            background: #060911;
+            border: 1px solid var(--border-subtle);
+            padding: 10px;
+        }
+
+        .railfence-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+
+        .railfence-title {
+            color: #fcd34d;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .railfence-tag {
+            color: var(--text-secondary);
+            font-size: 10px;
+        }
+
+        .railfence-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            background: var(--bg-main);
+            border: 1px solid #1b2840;
+        }
+
+        /* Feedback inline */
+        .feedback-box {
+            margin: 0 16px 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .feedback-error {
+            background: var(--rose-soft);
+            color: #fecdd3;
+            border-color: rgba(251, 113, 133, 0.4);
+        }
+
+        .feedback-ok {
+            background: var(--emerald-soft);
+            color: #a7f3d0;
+            border-color: rgba(52, 211, 153, 0.4);
+        }
+
+        /* Form invio chat */
+        .chat-form {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-subtle);
+            padding: 14px 16px;
+        }
+
+        .field-label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .input-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .input-row {
+                flex-direction: row;
+            }
+        }
+
+        .text-input, .textarea-input, .select-input {
+            width: 100%;
+            border-radius: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 13px;
+            padding: 10px 13px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .text-input:focus, .textarea-input:focus, .select-input:focus {
+            border-color: var(--amber);
+        }
+
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .box-desc {
+            margin: 0 0 10px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .box-unlocked-card {
+            border-radius: 12px;
+            background: var(--emerald-soft);
+            border: 1px solid rgba(52, 211, 153, 0.38);
+            padding: 12px;
+        }
+
+        .box-unlocked-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: #6ee7b7;
+            margin-bottom: 6px;
+        }
+
+        .box-unlocked-text {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+
+        .slot-item {
+            padding: 8px 6px;
+            border-radius: 12px;
+            background: var(--emerald-soft);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #a7f3d0;
+        }
+
+        .slot-item .slot-sub {
+            font-size: 10px;
+            opacity: 0.78;
+            text-transform: uppercase;
+        }
+
+        .slot-item .slot-name {
+            font-weight: 700;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .records-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .record-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .record-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .record-time {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .kind-badge {
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            flex-shrink: 0;
+        }
+
+        .kind-chiave {
+            background: var(--sky-soft);
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.38);
+        }
+
+        .kind-soluzione {
+            background: var(--emerald-soft);
+            color: #6ee7b7;
+            border-color: rgba(52, 211, 153, 0.38);
+        }
+
+        .empty-dashed {
+            border-radius: 12px;
+            background: rgba(11, 16, 27, 0.75);
+            border: 1px dashed var(--border-subtle);
+            padding: 14px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Card appunti d'archivio nel fascicolo */
+        .dossier-note-card {
+            border-radius: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .dossier-note-card.accent-sky {
+            border-color: rgba(56, 189, 248, 0.38);
+        }
+
+        .dossier-note-card.accent-amber {
+            border-color: rgba(245, 158, 11, 0.42);
+            background: rgba(245, 158, 11, 0.06);
+        }
+
+        .dossier-note-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .dossier-note-text {
+            margin: 0;
+            font-size: 13px;
+            color: #e2e8f0;
+        }
+
+        /* Modali (Fascicolo Scotland Yard & Pannello Regia) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(2, 6, 23, 0.84);
+            backdrop-filter: blur(4px);
+            padding: 14px;
+            overflow-y: auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 940px;
+            margin: 16px auto;
+            border-radius: 16px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+        }
+
+        .modal-head {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .auth-wrap {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 28px 20px;
+        }
+
+        .console-wrap {
+            padding: 18px 20px 24px;
+            max-height: 82vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .toolbar-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .toolbar-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cfg-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .cfg-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .cfg-span-2 {
+                grid-column: span 2 / span 2;
+            }
+        }
+
+        .rule-card {
+            padding: 12px;
+            border-radius: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rule-top-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .rule-top-grid {
+                grid-template-columns: 4fr 4fr 3fr 1fr;
+                align-items: end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intestazione Scotland Yard -->
+    <header class="top-header">
+        <div class="container header-inner">
+            <div class="brand-group">
+                <div class="emblem-box" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L4 6v6c0 5.5 3.8 9.7 8 11 4.2-1.3 8-5.5 8-11V6l-8-4z"/>
+                        <circle cx="12" cy="11" r="2.5"/>
+                        <path d="M8.5 16.5c1-1.5 2.5-2 3.5-2s2.5.5 3.5 2"/>
+                    </svg>
+                </div>
+                <div class="brand-meta">
+                    <div class="brand-eyebrow">
+                        <span>Scotland Yard · Divisione Casi Speciali</span>
+                        <span class="status-pill">CANALE ATTIVO</span>
+                    </div>
+                    <h1 class="brand-title">
+                        Fascicolo «La Regista Misteriosa» <span>· Irregolare Podo</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="progress-chip" id="header-progress-chip">
+                    <span class="lbl">SOLUZIONI:</span>
+                    <span class="val" id="header-solutions-count">0 / 3</span>
+                </div>
+                <button id="cancel-session-btn" type="button" class="btn btn-danger-soft">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 14L4 9l5-5"/>
+                        <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+                    </svg>
+                    <span>Annulla sessione</span>
+                </button>
+                <button id="open-regia-btn" type="button" class="btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>Regia</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra dei Due Canali Operativi -->
+    <nav class="channel-nav" aria-label="Canali operativi">
+        <div class="container channel-nav-inner">
+            <div class="channel-tabs">
+                <button id="tab-channel-discover" type="button" class="btn btn-amber">
+                    <span>Ho scoperto...</span>
+                </button>
+                <button id="tab-channel-dossier" type="button" class="btn">
+                    <span>Consulta il fascicolo di Scotland Yard</span>
+                </button>
+            </div>
+            <div class="case-status-line">
+                STATO CASO: <strong id="case-status-label" style="color: #fcd34d;">INDAGINE IN CORSO</strong>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Area Operativa -->
+    <main class="container workspace-grid">
+        <!-- Canale «Ho scoperto...» -->
+        <section id="view-discover" class="panel col-chat">
+            <div class="panel-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <div>
+                        <h2 class="panel-title">Canale Operativo · Ho scoperto...</h2>
+                        <p class="panel-subtitle">Trasmetti una parola chiave, una frase decifrata oppure la combinazione della Scatola dell'informatore</p>
+                    </div>
+                </div>
+                <span class="online-badge">PODO · ATTIVO</span>
+            </div>
+
+            <div id="chat-messages" class="chat-stream" role="log" aria-live="polite"></div>
+
+            <div id="inline-feedback" class="feedback-box hidden"></div>
+
+            <form id="discovery-form" class="chat-form">
+                <label for="discovery-input" class="field-label">Ho scoperto... (parola chiave, frase o combinazione)</label>
+                <div class="input-row">
+                    <input
+                        id="discovery-input"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="Scrivi qui una parola chiave, frase decifrata o combinazione..."
+                        class="text-input"
+                    />
+                    <button type="submit" class="btn btn-amber">Trasmetti</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Colonna Fascicolo, Scatola dell'informatore e Riscontri -->
+        <aside id="view-dossier-col" class="side-stack col-side">
+            <!-- Scatola dell'informatore -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Scatola dell'informatore</h2>
+                        <p id="box-status-subtitle" class="panel-subtitle mono" style="color: #fcd34d;">REPERTO SIGILLATO · COMBINAZIONE RICHIESTA</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="box-locked-panel">
+                        <p class="box-desc">
+                            Cofanetto sigillato agli atti del caso «La Regista Misteriosa». Inserisci la combinazione per aprirlo.
+                        </p>
+                        <form id="box-unlock-form" class="input-row">
+                            <input
+                                id="box-code-input"
+                                type="text"
+                                autocomplete="off"
+                                placeholder="Combinazione..."
+                                class="text-input mono"
+                            />
+                            <button type="submit" class="btn btn-amber">Apri scatola</button>
+                        </form>
+                        <p id="box-feedback" class="feedback-box feedback-error hidden" style="margin: 10px 0 0;"></p>
+                    </div>
+
+                    <div id="box-unlocked-panel" class="box-unlocked-card hidden">
+                        <div class="box-unlocked-head">
+                            <span>SCATOLA DELL'INFORMATORE APERTA</span>
+                            <span>CODICE 756</span>
+                        </div>
+                        <p id="box-secret-text" class="box-unlocked-text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Riscontri Acquisiti agli Atti (vuoto finché non viene indovinato qualcosa) -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Riscontri Acquisiti agli Atti</h2>
+                        <p class="panel-subtitle">Elementi confermati durante l'indagine</p>
+                    </div>
+                    <span id="records-count-pill" class="online-badge">0 registrati</span>
+                </div>
+                <div class="card-body">
+                    <div id="completed-slots-grid" class="slots-grid hidden">
+                        <div id="slot-animale" class="slot-item hidden">
+                            <div class="slot-sub">Soluzione 1</div>
+                            <div class="slot-name">ANIMALI AGILI</div>
+                        </div>
+                        <div id="slot-moto" class="slot-item hidden">
+                            <div class="slot-sub">Soluzione 2</div>
+                            <div class="slot-name">MOTO ONDOSO</div>
+                        </div>
+                        <div id="slot-osservazione" class="slot-item hidden">
+                            <div class="slot-sub">Soluzione 3</div>
+                            <div class="slot-name">OSSERVAZIONE</div>
+                        </div>
+                    </div>
+
+                    <div id="records-list" class="records-list"></div>
+                </div>
+            </div>
+
+            <!-- Accesso rapido al Fascicolo di Scotland Yard -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title" style="color: #7dd3fc;">Fascicolo di Scotland Yard</h2>
+                        <p class="panel-subtitle">Appunti d'archivio e registro riscontri</p>
+                    </div>
+                    <button id="side-open-dossier-btn" type="button" class="btn btn-sky-soft" style="padding: 6px 12px; font-size: 12px;">Apri fascicolo</button>
+                </div>
+                <div class="card-body">
+                    <p class="box-desc" style="margin-bottom: 0;">
+                        Consulta gli appunti d'archivio sul caso, i cifrari dei tre messaggi e i riscontri acquisiti durante l'indagine.
+                    </p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Modale Fascicolo di Scotland Yard -->
+    <div id="dossier-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dossier-modal-title">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <div class="brand-eyebrow" style="color: var(--sky);">Archivio Riservato · Scotland Yard</div>
+                    <h2 id="dossier-modal-title" class="panel-title" style="font-size: 15px; margin-top: 2px;">Fascicolo «La Regista Misteriosa»</h2>
+                </div>
+                <button id="close-dossier-btn" type="button" class="btn">Chiudi</button>
+            </div>
+
+            <div class="console-wrap">
+                <div>
+                    <h3 class="panel-title" style="color: #7dd3fc; margin-bottom: 10px;">Appunti d'Archivio</h3>
+                    <div id="modal-dossier-notes" style="display: flex; flex-direction: column; gap: 12px;"></div>
+                </div>
+
+                <div>
+                    <h3 class="panel-title" style="margin-bottom: 10px;">Riscontri Acquisiti agli Atti</h3>
+                    <div id="modal-records-list" class="records-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Pannello Regia (Password: SCOTLAND2026) -->
+    <div id="regia-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="regia-modal-title">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <h2 id="regia-modal-title" class="panel-title">Pannello Regia · Centrale Scotland Yard</h2>
+                    <p class="panel-subtitle mono">ARCHIVIO LOCALE: sy_regista_v12 · ACCESSO RISERVATO</p>
+                </div>
+                <button id="close-regia-btn" type="button" class="btn">Chiudi</button>
+            </div>
+
+            <!-- Autenticazione Password -->
+            <div id="regia-auth-view" class="auth-wrap">
+                <p class="field-label" style="color: var(--amber); text-align: center;">Verifica Credenziali</p>
+                <h3 style="margin: 0 0 6px; text-align: center; font-size: 16px;">Inserisci la password di Regia</h3>
+                <p class="box-desc" style="text-align: center;">Accesso riservato alla gestione del caso.</p>
+
+                <form id="regia-auth-form" style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px;">
+                    <input
+                        id="regia-password-input"
+                        type="password"
+                        autocomplete="off"
+                        placeholder="Password di Regia"
+                        class="text-input mono"
+                    />
+                    <p id="regia-auth-error" class="feedback-box feedback-error hidden" style="margin: 0;">
+                        Password non valida. Accesso negato.
+                    </p>
+                    <button type="submit" class="btn btn-amber">Sblocca Pannello Regia</button>
+                </form>
+            </div>
+
+            <!-- Console Regia -->
+            <div id="regia-console-view" class="console-wrap hidden">
+                <div class="toolbar-card">
+                    <div style="font-size: 12px; color: #cbd5e1;">
+                        <strong class="mono" style="color: #fcd34d;">CONTROLLO REGIA:</strong> Modifica testi, esporta configurazione o azzera dati.
+                    </div>
+                    <div class="toolbar-btns">
+                        <button id="regia-save-btn" type="button" class="btn btn-emerald">Salva modifiche</button>
+                        <button id="regia-export-btn" type="button" class="btn btn-sky-soft">Esporta configurazione</button>
+                        <button id="regia-reset-btn" type="button" class="btn btn-danger-soft">Azzera dati salvati</button>
+                    </div>
+                </div>
+
+                <div id="regia-status-banner" class="feedback-box feedback-ok hidden" style="margin: 0;"></div>
+
+                <div id="regia-export-box" class="rule-card hidden">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span class="mono" style="font-size: 11px; color: #7dd3fc;">CONFIGURAZIONE ESPORTATA (JSON)</span>
+                        <button id="regia-copy-export-btn" type="button" class="btn" style="padding: 5px 10px; font-size: 11px;">Copia JSON</button>
+                    </div>
+                    <textarea id="regia-export-textarea" rows="5" readonly class="textarea-input mono" style="font-size: 11px;"></textarea>
+                </div>
+
+                <div class="cfg-grid">
+                    <div class="cfg-span-2">
+                        <label for="cfg-welcome-message" class="field-label" style="color: #fcd34d;">Messaggio iniziale di benvenuto (ritorno a capo dopo ogni punto)</label>
+                        <textarea id="cfg-welcome-message" rows="5" class="textarea-input mono"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="cfg-note-1" class="field-label" style="color: #7dd3fc;">Appunto 1 · La regista misteriosa</label>
+                        <textarea id="cfg-note-1" rows="3" class="textarea-input"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="cfg-note-2" class="field-label" style="color: #7dd3fc;">Appunto 2 · Cifrari diversi per i 3 messaggi</label>
+                        <textarea id="cfg-note-2" rows="3" class="textarea-input"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="cfg-msg-palco" class="field-label" style="color: #7dd3fc;">Messaggio parola chiave PALCO (1° enigma)</label>
+                        <textarea id="cfg-msg-palco" rows="3" class="textarea-input"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="cfg-msg-orione" class="field-label" style="color: #7dd3fc;">Messaggio parola chiave ORIONE (3° enigma)</label>
+                        <textarea id="cfg-msg-orione" rows="3" class="textarea-input"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="cfg-msg-three-done" class="field-label" style="color: #6ee7b7;">Messaggio automatico al completamento delle 3 soluzioni</label>
+                        <textarea id="cfg-msg-three-done" rows="3" class="textarea-input"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="cfg-box-code" class="field-label" style="color: #fcd34d;">Combinazione Scatola dell'informatore</label>
+                        <input id="cfg-box-code" type="text" class="text-input mono" style="margin-bottom: 8px;" />
+                        <label for="cfg-box-secret" class="field-label" style="color: #6ee7b7;">Contenuto rivelato all'apertura della scatola</label>
+                        <textarea id="cfg-box-secret" rows="2" class="textarea-input"></textarea>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+                        <h3 class="panel-title" style="font-size: 12px;">Regole Risposta · Parole Chiave e Soluzioni</h3>
+                        <button id="regia-add-rule-btn" type="button" class="btn btn-sky-soft" style="padding: 6px 12px; font-size: 12px;">+ Aggiungi regola</button>
+                    </div>
+                    <div id="regia-rules-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // Chiave di archiviazione locale richiesta: sy_regista_v14
+            const STORAGE_KEY = "sy_regista_v14";
+            const REGIA_PASSCODE = "SCOTLAND2026";
+
+            // Messaggio iniziale di benvenuto con ritorno a capo (\n convertito in <br>) dopo ogni punto
+            const DEFAULT_WELCOME_MESSAGE = [
+                "Scotland Yard, Divisione Casi Speciali · Fascicolo «La Regista Misteriosa».",
+                "Irregolare Podo, il collegamento operativo con la Centrale è attivo.",
+                "Usa il canale «Ho scoperto...» per trasmettere una parola chiave, una soluzione oppure la combinazione della Scatola dell'informatore.",
+                "Puoi aprire in qualsiasi momento «Consulta il fascicolo di Scotland Yard» oppure premere «Annulla sessione» per ripartire dall'inizio."
+            ].join("\n");
+
+            const DEFAULT_NOTE_1 = "Una regista misteriosa muove i fili dell'indagine nell'ombra, orchestrando depistaggi, tempi d'azione e scambi di messaggi lungo il caso.";
+            const DEFAULT_NOTE_2 = "Per cifrare i 3 messaggi dell'indagine vengono impiegati cifrari diversi: ogni messaggio richiede il proprio metodo di decifratura.";
+            const DEFAULT_RAILFENCE_DISPATCH = "È stato trovato un disegno vicino alla spiaggia che non è stato comunicato a Sherlock Holmes. Un esperto di codici dice che può trattarsi del rail fence e che, secondo lui, occorre conoscere un altro cifrario per decifrare il messaggio correttamente: la dicitura chiave è Cesare.";
+
+            // Disegno SVG geometrico a zig-zag / rail fence su 3 binari SENZA lettere e SENZA l'ultimo pallino finale
+            function buildRailFenceSvgMarkup() {
+                const zigZagPoints = "36,38 68,78 100,118 132,78 164,38 196,78 228,118 260,78 292,38 324,78 356,118";
+                const nodeCoords = [
+                    { x: 36, y: 38, color: "#fbbf24" },
+                    { x: 68, y: 78, color: "#38bdf8" },
+                    { x: 100, y: 118, color: "#34d399" },
+                    { x: 132, y: 78, color: "#38bdf8" },
+                    { x: 164, y: 38, color: "#fbbf24" },
+                    { x: 196, y: 78, color: "#38bdf8" },
+                    { x: 228, y: 118, color: "#34d399" },
+                    { x: 260, y: 78, color: "#38bdf8" },
+                    { x: 292, y: 38, color: "#fbbf24" },
+                    { x: 324, y: 78, color: "#38bdf8" }
+                ];
+
+                const nodesSvg = nodeCoords.map(function (pt) {
+                    return (
+                        '<g>' +
+                        '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="8" fill="#0f1624" stroke="' + pt.color + '" stroke-width="1.8"/>' +
+                        '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="2.5" fill="' + pt.color + '"/>' +
+                        '</g>'
+                    );
+                }).join("");
+
+                return (
+                    '<div class="railfence-box">' +
+                    '<div class="railfence-head">' +
+                    '<span class="railfence-title">Schema Grafico Rail Fence · 3 Binari</span>' +
+                    '<span class="railfence-tag">NESSUNA LETTERA</span>' +
+                    '</div>' +
+                    '<svg viewBox="0 0 392 156" class="railfence-svg" role="img" aria-label="Schema grafico a zig-zag rail fence su 3 binari senza lettere">' +
+                    '<line x1="20" y1="38" x2="372" y2="38" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 5"/>' +
+                    '<line x1="20" y1="78" x2="372" y2="78" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 5"/>' +
+                    '<line x1="20" y1="118" x2="372" y2="118" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 5"/>' +
+                    '<polyline points="' + zigZagPoints + '" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round" opacity="0.85"/>' +
+                    nodesSvg +
+                    '</svg>' +
+                    '</div>'
+                );
+            }
+
+            // Configurazione predefinita: solo PALCO e ORIONE come parole chiave, nessun riferimento a PIANO,
+            // soluzioni ANIMALI AGILI, MOTO ONDOSO, OSSERVAZIONE e REGISTA, combinazione scatola 756
+            function getDefaultConfig() {
+                return {
+                    welcomeMessage: DEFAULT_WELCOME_MESSAGE,
+                    note1: DEFAULT_NOTE_1,
+                    note2: DEFAULT_NOTE_2,
+                    railFenceDispatch: DEFAULT_RAILFENCE_DISPATCH,
+                    palcoMessage: "Riscontro su «PALCO»: è la parola chiave del 1° enigma, ma non ancora la sua soluzione definitiva.",
+                    orioneMessage: "Riscontro su «ORIONE»: è la parola chiave del 3° enigma, ma non ancora la sua soluzione definitiva.",
+                    threeSolutionsMessage: "Complimenti, Irregolare Podo: hai completato le tre soluzioni (ANIMALI AGILI, MOTO ONDOSO e OSSERVAZIONE). Ora trova la combinazione per aprire la Scatola dell'informatore.",
+                    boxCode: "756",
+                    boxSecret: "Scatola dell'informatore sbloccata (756): ecco svelato il piano dell'astuta mente criminale dietro il caso «La Regista Misteriosa».",
+                    rules: [
+                        {
+                            id: "kw-palco",
+                            trigger: "PALCO",
+                            kind: "keyword",
+                            slotKey: null,
+                            reply: "Riscontro su «PALCO»: è la parola chiave del 1° enigma, ma non ancora la sua soluzione definitiva.",
+                            extraMessages: []
+                        },
+                        {
+                            id: "kw-orione",
+                            trigger: "ORIONE",
+                            kind: "keyword",
+                            slotKey: null,
+                            reply: "Riscontro su «ORIONE»: è la parola chiave del 3° enigma, ma non ancora la sua soluzione definitiva.",
+                            extraMessages: []
+                        },
+                        {
+                            id: "sol-animali-agili",
+                            trigger: "ANIMALI AGILI",
+                            kind: "solution",
+                            slotKey: "animale",
+                            reply: DEFAULT_RAILFENCE_DISPATCH,
+                            extraMessages: [
+                                {
+                                    sender: "Centrale Scotland Yard",
+                                    text: "Rilievo del disegno rinvenuto vicino alla spiaggia (schema rail fence su 3 binari · cifrario Cesare):",
+                                    includeRailFenceSvg: true
+                                }
+                            ]
+                        },
+                        {
+                            id: "sol-moto-ondoso",
+                            trigger: "MOTO ONDOSO",
+                            kind: "solution",
+                            slotKey: "moto",
+                            reply: "Riscontro confermato: «MOTO ONDOSO» acquisito agli atti."
+                        },
+                        {
+                            id: "sol-osservazione",
+                            trigger: "OSSERVAZIONE",
+                            kind: "solution",
+                            slotKey: "osservazione",
+                            reply: "Riscontro confermato: «OSSERVAZIONE» acquisito agli atti."
+                        },
+                        {
+                            id: "sol-regista",
+                            trigger: "REGISTA",
+                            kind: "solution",
+                            slotKey: null,
+                            reply: "Riscontro confermato: «REGISTA» acquisito agli atti."
+                        }
+                    ]
+                };
+            }
+
+            function getDefaultState() {
+                return {
+                    messages: [],
+                    records: [],
+                    completedSlots: {
+                        animale: false,
+                        moto: false,
+                        osservazione: false
+                    },
+                    threeSolutionsNotified: false,
+                    boxUnlocked: false
+                };
+            }
+
+            function normalizeText(str) {
+                return String(str || "")
+                    .trim()
+                    .replace(/\s+/g, " ")
+                    .toUpperCase();
+            }
+
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            // Ritorno a capo (\n) convertito in <br>
+            function formatMultilineHtml(str) {
+                return escapeHtml(str).replace(/\r?\n/g, "<br>");
+            }
+
+            function formatTime() {
+                const now = new Date();
+                return now.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+            }
+
+            function loadBundle() {
+                const fallbackConfig = getDefaultConfig();
+                const fallbackState = getDefaultState();
+                fallbackState.messages.push({
+                    id: "msg-welcome-" + Date.now(),
+                    sender: "Centrale Scotland Yard",
+                    role: "system",
+                    text: fallbackConfig.welcomeMessage,
+                    timestamp: formatTime()
+                });
+
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) {
+                        return { config: fallbackConfig, state: fallbackState };
+                    }
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== "object") {
+                        return { config: fallbackConfig, state: fallbackState };
+                    }
+
+                    const cfg = Object.assign({}, fallbackConfig, parsed.config || {});
+                    if (!Array.isArray(cfg.rules) || cfg.rules.length === 0) {
+                        cfg.rules = fallbackConfig.rules;
+                    }
+
+                    const st = Object.assign({}, fallbackState, parsed.state || {});
+                    st.completedSlots = Object.assign(
+                        { animale: false, moto: false, osservazione: false },
+                        (parsed.state && parsed.state.completedSlots) || {}
+                    );
+                    if (!Array.isArray(st.messages) || st.messages.length === 0) {
+                        st.messages = [{
+                            id: "msg-welcome-" + Date.now(),
+                            sender: "Centrale Scotland Yard",
+                            role: "system",
+                            text: cfg.welcomeMessage,
+                            timestamp: formatTime()
+                        }];
+                    }
+                    if (!Array.isArray(st.records)) {
+                        st.records = [];
+                    }
+
+                    return { config: cfg, state: st };
+                } catch (err) {
+                    console.error("Errore lettura archivio sy_regista_v14:", err);
+                    return { config: fallbackConfig, state: fallbackState };
+                }
+            }
+
+            function saveBundle() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        config: config,
+                        state: state
+                    }));
+                } catch (err) {
+                    console.error("Errore salvataggio archivio sy_regista_v14:", err);
+                }
+            }
+
+            function saveBundle() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        config: config,
+                        state: state
+                    }));
+                } catch (err) {
+                    console.error("Errore salvataggio archivio sy_regista_v13:", err);
+                }
+            }
+
+            let bundle = loadBundle();
+            let config = bundle.config;
+            let state = bundle.state;
+            let regiaAuthenticated = false;
+
+            const els = {
+                cancelSessionBtn: document.getElementById("cancel-session-btn"),
+                tabDiscover: document.getElementById("tab-channel-discover"),
+                tabDossier: document.getElementById("tab-channel-dossier"),
+                sideOpenDossierBtn: document.getElementById("side-open-dossier-btn"),
+                dossierModal: document.getElementById("dossier-modal"),
+                closeDossierBtn: document.getElementById("close-dossier-btn"),
+                modalDossierNotes: document.getElementById("modal-dossier-notes"),
+                modalRecordsList: document.getElementById("modal-records-list"),
+                viewDiscover: document.getElementById("view-discover"),
+                viewDossierCol: document.getElementById("view-dossier-col"),
+                chatMessages: document.getElementById("chat-messages"),
+                discoveryForm: document.getElementById("discovery-form"),
+                discoveryInput: document.getElementById("discovery-input"),
+                inlineFeedback: document.getElementById("inline-feedback"),
+                boxLockedPanel: document.getElementById("box-locked-panel"),
+                boxUnlockedPanel: document.getElementById("box-unlocked-panel"),
+                boxUnlockForm: document.getElementById("box-unlock-form"),
+                boxCodeInput: document.getElementById("box-code-input"),
+                boxFeedback: document.getElementById("box-feedback"),
+                boxSecretText: document.getElementById("box-secret-text"),
+                boxStatusSubtitle: document.getElementById("box-status-subtitle"),
+                recordsList: document.getElementById("records-list"),
+                recordsCountPill: document.getElementById("records-count-pill"),
+                completedSlotsGrid: document.getElementById("completed-slots-grid"),
+                headerSolutionsCount: document.getElementById("header-solutions-count"),
+                caseStatusLabel: document.getElementById("case-status-label"),
+                slotAnimale: document.getElementById("slot-animale"),
+                slotMoto: document.getElementById("slot-moto"),
+                slotOsservazione: document.getElementById("slot-osservazione"),
+                openRegiaBtn: document.getElementById("open-regia-btn"),
+                closeRegiaBtn: document.getElementById("close-regia-btn"),
+                regiaModal: document.getElementById("regia-modal"),
+                regiaAuthView: document.getElementById("regia-auth-view"),
+                regiaAuthForm: document.getElementById("regia-auth-form"),
+                regiaPasswordInput: document.getElementById("regia-password-input"),
+                regiaAuthError: document.getElementById("regia-auth-error"),
+                regiaConsoleView: document.getElementById("regia-console-view"),
+                regiaSaveBtn: document.getElementById("regia-save-btn"),
+                regiaExportBtn: document.getElementById("regia-export-btn"),
+                regiaResetBtn: document.getElementById("regia-reset-btn"),
+                regiaStatusBanner: document.getElementById("regia-status-banner"),
+                regiaExportBox: document.getElementById("regia-export-box"),
+                regiaExportTextarea: document.getElementById("regia-export-textarea"),
+                regiaCopyExportBtn: document.getElementById("regia-copy-export-btn"),
+                cfgWelcomeMessage: document.getElementById("cfg-welcome-message"),
+                cfgNote1: document.getElementById("cfg-note-1"),
+                cfgNote2: document.getElementById("cfg-note-2"),
+                cfgMsgPalco: document.getElementById("cfg-msg-palco"),
+                cfgMsgOrione: document.getElementById("cfg-msg-orione"),
+                cfgMsgThreeDone: document.getElementById("cfg-msg-three-done"),
+                cfgBoxCode: document.getElementById("cfg-box-code"),
+                cfgBoxSecret: document.getElementById("cfg-box-secret"),
+                regiaAddRuleBtn: document.getElementById("regia-add-rule-btn"),
+                regiaRulesList: document.getElementById("regia-rules-list")
+            };
+
+            function showInlineFeedback(msg, isError) {
+                els.inlineFeedback.classList.remove("hidden", "feedback-error", "feedback-ok");
+                els.inlineFeedback.classList.add(isError ? "feedback-error" : "feedback-ok");
+                els.inlineFeedback.textContent = msg;
+            }
+
+            function hideInlineFeedback() {
+                els.inlineFeedback.classList.add("hidden");
+                els.inlineFeedback.textContent = "";
+            }
+
+            function openDossierModal() {
+                renderDossierModal();
+                els.dossierModal.classList.remove("hidden");
+            }
+
+            function closeDossierModal() {
+                els.dossierModal.classList.add("hidden");
+            }
+
+            function setActiveChannel(channel) {
+                const isMobile = window.innerWidth < 1024;
+                if (channel === "dossier") {
+                    els.tabDossier.className = "btn btn-sky";
+                    els.tabDiscover.className = "btn";
+                    if (isMobile) {
+                        els.viewDiscover.classList.add("hidden");
+                        els.viewDossierCol.classList.remove("hidden");
+                    } else {
+                        els.viewDiscover.classList.remove("hidden");
+                        els.viewDossierCol.classList.remove("hidden");
+                    }
+                    openDossierModal();
+                } else {
+                    els.tabDiscover.className = "btn btn-amber";
+                    els.tabDossier.className = "btn";
+                    closeDossierModal();
+                    if (isMobile) {
+                        els.viewDiscover.classList.remove("hidden");
+                        els.viewDossierCol.classList.add("hidden");
+                    } else {
+                        els.viewDiscover.classList.remove("hidden");
+                        els.viewDossierCol.classList.remove("hidden");
+                    }
+                    setTimeout(function () {
+                        els.discoveryInput.focus();
+                    }, 30);
+                }
+            }
+
+            // Annulla la sessione attiva e torna all'inizio della sessione attiva
+            function cancelActiveSession() {
+                state = getDefaultState();
+                state.messages.push({
+                    id: "msg-welcome-cancel-" + Date.now(),
+                    sender: "Centrale Scotland Yard",
+                    role: "system",
+                    text: config.welcomeMessage || DEFAULT_WELCOME_MESSAGE,
+                    timestamp: formatTime()
+                });
+
+                hideInlineFeedback();
+                els.boxFeedback.classList.add("hidden");
+                els.boxFeedback.textContent = "";
+                els.discoveryInput.value = "";
+                els.boxCodeInput.value = "";
+
+                saveBundle();
+                setActiveChannel("discover");
+                renderAll();
+            }
+
+            function checkThreeSolutionsCompletion() {
+                const doneCount =
+                    (state.completedSlots.animale ? 1 : 0) +
+                    (state.completedSlots.moto ? 1 : 0) +
+                    (state.completedSlots.osservazione ? 1 : 0);
+
+                els.headerSolutionsCount.textContent = doneCount + " / 3";
+
+                els.slotAnimale.classList.toggle("hidden", !state.completedSlots.animale);
+                els.slotMoto.classList.toggle("hidden", !state.completedSlots.moto);
+                els.slotOsservazione.classList.toggle("hidden", !state.completedSlots.osservazione);
+                els.completedSlotsGrid.classList.toggle("hidden", doneCount === 0);
+
+                if (doneCount === 3 && !state.threeSolutionsNotified) {
+                    state.threeSolutionsNotified = true;
+                    state.messages.push({
+                        id: "msg-three-done-" + Date.now(),
+                        sender: "Centrale Scotland Yard",
+                        role: "milestone",
+                        text: config.threeSolutionsMessage,
+                        timestamp: formatTime()
+                    });
+                }
+
+                if (state.boxUnlocked) {
+                    els.caseStatusLabel.textContent = "SCATOLA SBLOCCATA";
+                    els.caseStatusLabel.style.color = "#6ee7b7";
+                } else if (doneCount === 3) {
+                    els.caseStatusLabel.textContent = "3/3 SOLUZIONI COMPLETE · SCATOLA";
+                    els.caseStatusLabel.style.color = "#6ee7b7";
+                } else {
+                    els.caseStatusLabel.textContent = "INDAGINE IN CORSO";
+                    els.caseStatusLabel.style.color = "#fcd34d";
+                }
+            }
+
+            function registerRecord(label, categoryKind) {
+                const norm = normalizeText(label);
+                const exists = state.records.some(function (r) {
+                    return normalizeText(r.label) === norm;
+                });
+                if (!exists) {
+                    state.records.unshift({
+                        id: "rec-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+                        label: norm,
+                        kind: categoryKind === "keyword" ? "CHIAVE" : "SOLUZIONE",
+                        time: formatTime()
+                    });
+                }
+            }
+
+            function unlockBoxWithSecret() {
+                if (!state.boxUnlocked) {
+                    state.boxUnlocked = true;
+                    state.messages.push({
+                        id: "msg-box-open-" + Date.now(),
+                        sender: "Centrale Scotland Yard",
+                        role: "milestone",
+                        text: config.boxSecret,
+                        timestamp: formatTime()
+                    });
+                }
+            }
+
+            function attemptUnlockBox(rawCode) {
+                const candidate = normalizeText(rawCode).replace(/\s+/g, "");
+                const expected = normalizeText(config.boxCode).replace(/\s+/g, "");
+
+                if (!candidate) {
+                    els.boxFeedback.textContent = "Nessun riscontro";
+                    els.boxFeedback.classList.remove("hidden");
+                    return false;
+                }
+
+                if (candidate === expected) {
+                    els.boxFeedback.classList.add("hidden");
+                    unlockBoxWithSecret();
+                    saveBundle();
+                    renderAll();
+                    return true;
+                } else {
+                    els.boxFeedback.textContent = "Nessun riscontro";
+                    els.boxFeedback.classList.remove("hidden");
+                    return false;
+                }
+            }
+
+            function handleDiscoverySubmit(rawInput) {
+                hideInlineFeedback();
+                const trimmed = String(rawInput || "").trim();
+                if (!trimmed) {
+                    state.messages.push({
+                        id: "msg-empty-" + Date.now(),
+                        sender: "Centrale Scotland Yard",
+                        role: "system",
+                        text: "Nessun riscontro",
+                        timestamp: formatTime()
+                    });
+                    saveBundle();
+                    renderAll();
+                    return;
+                }
+
+                const norm = normalizeText(trimmed);
+                const compactNorm = norm.replace(/\s+/g, "");
+                const compactBoxCode = normalizeText(config.boxCode).replace(/\s+/g, "");
+
+                state.messages.push({
+                    id: "msg-user-" + Date.now(),
+                    sender: "Irregolare Podo",
+                    role: "user",
+                    text: trimmed,
+                    timestamp: formatTime()
+                });
+
+                if (compactBoxCode && compactNorm === compactBoxCode) {
+                    unlockBoxWithSecret();
+                    saveBundle();
+                    renderAll();
+                    return;
+                }
+
+                const matchedRule = config.rules.find(function (rule) {
+                    return normalizeText(rule.trigger) === norm;
+                });
+
+                if (matchedRule) {
+                    const isKeyword = matchedRule.kind === "keyword";
+                    let replyText = matchedRule.reply;
+
+                    if (norm === "PALCO") {
+                        replyText = config.palcoMessage || matchedRule.reply;
+                    } else if (norm === "ORIONE") {
+                        replyText = config.orioneMessage || matchedRule.reply;
+                    } else if (norm === "ANIMALI AGILI" && config.railFenceDispatch) {
+                        replyText = config.railFenceDispatch;
+                    }
+
+                    state.messages.push({
+                        id: "msg-sys-" + Date.now(),
+                        sender: "Centrale Scotland Yard",
+                        role: isKeyword ? "keyword" : "solution",
+                        text: replyText,
+                        timestamp: formatTime()
+                    });
+
+                    registerRecord(matchedRule.trigger, isKeyword ? "keyword" : "solution");
+
+                    if (!isKeyword && matchedRule.slotKey && Object.prototype.hasOwnProperty.call(state.completedSlots, matchedRule.slotKey)) {
+                        state.completedSlots[matchedRule.slotKey] = true;
+                    }
+
+                    if (Array.isArray(matchedRule.extraMessages)) {
+                        matchedRule.extraMessages.forEach(function (extra, idx) {
+                            state.messages.push({
+                                id: "msg-extra-" + Date.now() + "-" + idx,
+                                sender: extra.sender || "Centrale Scotland Yard",
+                                role: "system",
+                                text: extra.text || "",
+                                includeRailFenceSvg: Boolean(extra.includeRailFenceSvg),
+                                timestamp: formatTime()
+                            });
+                        });
+                    }
+
+                    checkThreeSolutionsCompletion();
+                } else {
+                    state.messages.push({
+                        id: "msg-unknown-" + Date.now(),
+                        sender: "Centrale Scotland Yard",
+                        role: "system",
+                        text: "Nessun riscontro",
+                        timestamp: formatTime()
+                    });
+                }
+
+                saveBundle();
+                renderAll();
+            }
+
+            function renderAll() {
+                checkThreeSolutionsCompletion();
+                renderMessages();
+                renderRecords();
+                renderDossierModal();
+                renderBoxPanel();
+            }
+
+            function renderMessages() {
+                els.chatMessages.innerHTML = state.messages.map(function (msg) {
+                    let roleClass = "";
+                    let senderSuffix = "";
+                    if (msg.role === "user") {
+                        roleClass = "role-user";
+                    } else if (msg.role === "keyword") {
+                        roleClass = "role-keyword";
+                        senderSuffix = " · CHIAVE";
+                    } else if (msg.role === "milestone") {
+                        roleClass = "role-milestone";
+                        senderSuffix = " · RISCONTRO";
+                    }
+
+                    const svgBlock = msg.includeRailFenceSvg ? buildRailFenceSvgMarkup() : "";
+
+                    return (
+                        '<article class="msg-bubble ' + roleClass + '">' +
+                        '<div class="msg-top">' +
+                        '<span class="msg-sender">' + escapeHtml(msg.sender) + senderSuffix + '</span>' +
+                        '<span class="msg-time">' + escapeHtml(msg.timestamp || "") + '</span>' +
+                        '</div>' +
+                        '<div class="msg-body">' + formatMultilineHtml(msg.text) + '</div>' +
+                        svgBlock +
+                        '</article>'
+                    );
+                }).join("");
+
+                els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
+            }
+
+            function renderRecords() {
+                const count = state.records.length;
+                els.recordsCountPill.textContent = count + " " + (count === 1 ? "registrato" : "registrati");
+
+                if (count === 0) {
+                    els.recordsList.innerHTML = '<div class="empty-dashed">Nessun riscontro ancora acquisito agli atti.</div>';
+                    return;
+                }
+
+                els.recordsList.innerHTML = state.records.map(function (rec) {
+                    const isKey = rec.kind === "CHIAVE";
+                    const badgeClass = isKey ? "kind-chiave" : "kind-soluzione";
+                    return (
+                        '<div class="record-row">' +
+                        '<div style="min-width: 0;">' +
+                        '<div class="record-label">' + escapeHtml(rec.label) + '</div>' +
+                        '<div class="record-time">Registrato alle ' + escapeHtml(rec.time) + '</div>' +
+                        '</div>' +
+                        '<span class="kind-badge ' + badgeClass + '">' + escapeHtml(rec.kind) + '</span>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            function renderDossierModal() {
+                const note1Html =
+                    '<article class="dossier-note-card accent-sky">' +
+                    '<div class="dossier-note-head" style="color: #7dd3fc;">' +
+                    '<span>Appunto 1 · La Regista Misteriosa</span>' +
+                    '<span>ARCHIVIO</span>' +
+                    '</div>' +
+                    '<p class="dossier-note-text">' + formatMultilineHtml(config.note1 || DEFAULT_NOTE_1) + '</p>' +
+                    '</article>';
+
+                const note2Html =
+                    '<article class="dossier-note-card accent-sky">' +
+                    '<div class="dossier-note-head" style="color: #7dd3fc;">' +
+                    '<span>Appunto 2 · Cifrari dei 3 Messaggi</span>' +
+                    '<span>ARCHIVIO</span>' +
+                    '</div>' +
+                    '<p class="dossier-note-text">' + formatMultilineHtml(config.note2 || DEFAULT_NOTE_2) + '</p>' +
+                    '</article>';
+
+                // Appunto 3 visibile SOLO quando è stata sbloccata la prima soluzione ANIMALI AGILI
+                const note3Html = state.completedSlots.animale
+                    ? (
+                        '<article class="dossier-note-card accent-amber">' +
+                        '<div class="dossier-note-head" style="color: #fcd34d;">' +
+                        '<span>Appunto 3 · Rail Fence (ANIMALI AGILI)</span>' +
+                        '<span>SBLOCCATO</span>' +
+                        '</div>' +
+                        '<p class="dossier-note-text">' + formatMultilineHtml(config.railFenceDispatch || DEFAULT_RAILFENCE_DISPATCH) + '</p>' +
+                        buildRailFenceSvgMarkup() +
+                        '</article>'
+                    )
+                    : "";
+
+                els.modalDossierNotes.innerHTML = note1Html + note2Html + note3Html;
+
+                if (state.records.length === 0) {
+                    els.modalRecordsList.innerHTML = '<div class="empty-dashed">Nessun riscontro ancora acquisito agli atti.</div>';
+                } else {
+                    els.modalRecordsList.innerHTML = state.records.map(function (rec) {
+                        const isKey = rec.kind === "CHIAVE";
+                        const badgeClass = isKey ? "kind-chiave" : "kind-soluzione";
+                        return (
+                            '<div class="record-row">' +
+                            '<div style="min-width: 0;">' +
+                            '<div class="record-label">' + escapeHtml(rec.label) + '</div>' +
+                            '<div class="record-time">Registrato alle ' + escapeHtml(rec.time) + '</div>' +
+                            '</div>' +
+                            '<span class="kind-badge ' + badgeClass + '">' + escapeHtml(rec.kind) + '</span>' +
+                            '</div>'
+                        );
+                    }).join("");
+                }
+            }
+
+            function renderBoxPanel() {
+                if (state.boxUnlocked) {
+                    els.boxLockedPanel.classList.add("hidden");
+                    els.boxUnlockedPanel.classList.remove("hidden");
+                    els.boxStatusSubtitle.textContent = "REPERTO APERTO · CONTENUTO VERIFICATO";
+                    els.boxStatusSubtitle.style.color = "#6ee7b7";
+                    els.boxSecretText.textContent = config.boxSecret;
+                } else {
+                    els.boxLockedPanel.classList.remove("hidden");
+                    els.boxUnlockedPanel.classList.add("hidden");
+                    els.boxStatusSubtitle.textContent = "REPERTO SIGILLATO · COMBINAZIONE RICHIESTA";
+                    els.boxStatusSubtitle.style.color = "#fcd34d";
+                }
+            }
+
+            // --- Pannello Regia (Password: SCOTLAND2026) ---
+            function openRegiaModal() {
+                els.regiaModal.classList.remove("hidden");
+                els.regiaStatusBanner.classList.add("hidden");
+                els.regiaExportBox.classList.add("hidden");
+                if (regiaAuthenticated) {
+                    showRegiaConsole();
+                } else {
+                    els.regiaAuthView.classList.remove("hidden");
+                    els.regiaConsoleView.classList.add("hidden");
+                    els.regiaAuthError.classList.add("hidden");
+                    els.regiaPasswordInput.value = "";
+                    setTimeout(function () {
+                        els.regiaPasswordInput.focus();
+                    }, 50);
+                }
+            }
+
+            function closeRegiaModal() {
+                els.regiaModal.classList.add("hidden");
+            }
+
+            function showRegiaConsole() {
+                els.regiaAuthView.classList.add("hidden");
+                els.regiaConsoleView.classList.remove("hidden");
+                populateRegiaForm();
+            }
+
+            function populateRegiaForm() {
+                els.cfgWelcomeMessage.value = config.welcomeMessage || "";
+                els.cfgNote1.value = config.note1 || DEFAULT_NOTE_1;
+                els.cfgNote2.value = config.note2 || DEFAULT_NOTE_2;
+                els.cfgMsgPalco.value = config.palcoMessage || "";
+                els.cfgMsgOrione.value = config.orioneMessage || "";
+                els.cfgMsgThreeDone.value = config.threeSolutionsMessage || "";
+                els.cfgBoxCode.value = config.boxCode || "756";
+                els.cfgBoxSecret.value = config.boxSecret || "";
+                renderRegiaRulesEditor();
+            }
+
+            function renderRegiaRulesEditor() {
+                els.regiaRulesList.innerHTML = config.rules.map(function (rule, index) {
+                    return (
+                        '<div class="rule-card" data-rule-index="' + index + '">' +
+                        '<div class="rule-top-grid">' +
+                        '<div>' +
+                        '<label class="field-label">PAROLA / FRASE TRIGGER</label>' +
+                        '<input type="text" data-field="trigger" value="' + escapeHtml(rule.trigger) + '" class="text-input mono" />' +
+                        '</div>' +
+                        '<div>' +
+                        '<label class="field-label">TIPOLOGIA</label>' +
+                        '<select data-field="kind" class="select-input mono">' +
+                        '<option value="keyword"' + (rule.kind === "keyword" ? " selected" : "") + '>Parola Chiave (CHIAVE)</option>' +
+                        '<option value="solution"' + (rule.kind === "solution" ? " selected" : "") + '>Soluzione Definitiva (SOLUZIONE)</option>' +
+                        '</select>' +
+                        '</div>' +
+                        '<div>' +
+                        '<label class="field-label">SLOT TRIS SOLUZIONI</label>' +
+                        '<select data-field="slotKey" class="select-input mono">' +
+                        '<option value=""' + (!rule.slotKey ? " selected" : "") + '>Nessuno</option>' +
+                        '<option value="animale"' + (rule.slotKey === "animale" ? " selected" : "") + '>1 · ANIMALI AGILI</option>' +
+                        '<option value="moto"' + (rule.slotKey === "moto" ? " selected" : "") + '>2 · MOTO ONDOSO</option>' +
+                        '<option value="osservazione"' + (rule.slotKey === "osservazione" ? " selected" : "") + '>3 · OSSERVAZIONE</option>' +
+                        '</select>' +
+                        '</div>' +
+                        '<div>' +
+                        '<button type="button" data-action="remove-rule" class="btn btn-danger-soft" style="width: 100%; padding: 9px 10px;" title="Rimuovi regola">✕</button>' +
+                        '</div>' +
+                        '</div>' +
+                        '<div>' +
+                        '<label class="field-label">RISPOSTA CENTRALE SCOTLAND YARD</label>' +
+                        '<textarea data-field="reply" rows="2" class="textarea-input">' + escapeHtml(rule.reply) + '</textarea>' +
+                        '</div>' +
+                        '</div>'
+                    );
+                }).join("");
+            }
+
+            function collectRulesFromDom() {
+                const cards = els.regiaRulesList.querySelectorAll("[data-rule-index]");
+                const updated = [];
+                cards.forEach(function (card, idx) {
+                    const existing = config.rules[idx] || {};
+                    const trigger = normalizeText(card.querySelector('[data-field="trigger"]').value);
+                    const kind = card.querySelector('[data-field="kind"]').value === "keyword" ? "keyword" : "solution";
+                    const slotVal = card.querySelector('[data-field="slotKey"]').value || null;
+                    const reply = card.querySelector('[data-field="reply"]').value.trim();
+
+                    if (trigger) {
+                        updated.push({
+                            id: existing.id || "rule-" + Date.now() + "-" + idx,
+                            trigger: trigger,
+                            kind: kind,
+                            slotKey: kind === "solution" ? slotVal : null,
+                            reply: reply || ("Riscontro registrato per «" + trigger + "»."),
+                            extraMessages: Array.isArray(existing.extraMessages) ? existing.extraMessages : []
+                        });
+                    }
+                });
+                return updated;
+            }
+
+            function showRegiaBanner(text, isSuccess) {
+                els.regiaStatusBanner.classList.remove("hidden", "feedback-error", "feedback-ok");
+                els.regiaStatusBanner.classList.add(isSuccess ? "feedback-ok" : "feedback-error");
+                els.regiaStatusBanner.textContent = text;
+            }
+
+            els.cancelSessionBtn.addEventListener("click", cancelActiveSession);
+
+            els.tabDiscover.addEventListener("click", function () {
+                setActiveChannel("discover");
+            });
+
+            els.tabDossier.addEventListener("click", function () {
+                setActiveChannel("dossier");
+            });
+
+            els.sideOpenDossierBtn.addEventListener("click", openDossierModal);
+            els.closeDossierBtn.addEventListener("click", function () {
+                closeDossierModal();
+                els.tabDossier.className = "btn";
+                els.tabDiscover.className = "btn btn-amber";
+            });
+
+            window.addEventListener("resize", function () {
+                if (window.innerWidth >= 1024) {
+                    els.viewDiscover.classList.remove("hidden");
+                    els.viewDossierCol.classList.remove("hidden");
+                }
+            });
+
+            els.discoveryForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const val = els.discoveryInput.value;
+                els.discoveryInput.value = "";
+                handleDiscoverySubmit(val);
+            });
+
+            els.boxUnlockForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                attemptUnlockBox(els.boxCodeInput.value);
+            });
+
+            els.openRegiaBtn.addEventListener("click", openRegiaModal);
+            els.closeRegiaBtn.addEventListener("click", closeRegiaModal);
+
+            els.regiaAuthForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const entered = String(els.regiaPasswordInput.value || "").trim();
+                if (entered === REGIA_PASSCODE) {
+                    regiaAuthenticated = true;
+                    els.regiaAuthError.classList.add("hidden");
+                    showRegiaConsole();
+                } else {
+                    els.regiaAuthError.classList.remove("hidden");
+                }
+            });
+
+            els.regiaAddRuleBtn.addEventListener("click", function () {
+                config.rules = collectRulesFromDom();
+                config.rules.push({
+                    id: "rule-" + Date.now(),
+                    trigger: "NUOVA CHIAVE",
+                    kind: "keyword",
+                    slotKey: null,
+                    reply: "Riscontro di Regia per la parola chiave."
+                });
+                renderRegiaRulesEditor();
+            });
+
+            els.regiaRulesList.addEventListener("click", function (e) {
+                const btn = e.target.closest('[data-action="remove-rule"]');
+                if (!btn) return;
+                const card = btn.closest("[data-rule-index]");
+                if (!card) return;
+                const idx = Number(card.getAttribute("data-rule-index"));
+                config.rules = collectRulesFromDom();
+                config.rules.splice(idx, 1);
+                renderRegiaRulesEditor();
+            });
+
+            els.regiaSaveBtn.addEventListener("click", function () {
+                config.welcomeMessage = els.cfgWelcomeMessage.value.trim() || DEFAULT_WELCOME_MESSAGE;
+                config.note1 = els.cfgNote1.value.trim() || DEFAULT_NOTE_1;
+                config.note2 = els.cfgNote2.value.trim() || DEFAULT_NOTE_2;
+                config.palcoMessage = els.cfgMsgPalco.value.trim();
+                config.orioneMessage = els.cfgMsgOrione.value.trim();
+                config.threeSolutionsMessage = els.cfgMsgThreeDone.value.trim();
+                config.boxCode = normalizeText(els.cfgBoxCode.value) || "756";
+                config.boxSecret = els.cfgBoxSecret.value.trim();
+                config.rules = collectRulesFromDom();
+
+                config.rules.forEach(function (r) {
+                    const trig = normalizeText(r.trigger);
+                    if (trig === "PALCO" && config.palcoMessage) {
+                        r.reply = config.palcoMessage;
+                    }
+                    if (trig === "ORIONE" && config.orioneMessage) {
+                        r.reply = config.orioneMessage;
+                    }
+                    if (trig === "ANIMALI AGILI" && config.railFenceDispatch) {
+                        r.reply = config.railFenceDispatch;
+                    }
+                });
+
+                saveBundle();
+                renderAll();
+                showRegiaBanner("Configurazione salvata in locale (sy_regista_v14).", true);
+            });
+
+            els.regiaExportBtn.addEventListener("click", function () {
+                config.rules = collectRulesFromDom();
+                els.regiaExportTextarea.value = JSON.stringify(config, null, 2);
+                els.regiaExportBox.classList.remove("hidden");
+                showRegiaBanner("Configurazione esportata in formato JSON.", true);
+            });
+
+            els.regiaCopyExportBtn.addEventListener("click", function () {
+                els.regiaExportTextarea.select();
+                try {
+                    document.execCommand("copy");
+                    showRegiaBanner("JSON copiato negli appunti.", true);
+                } catch (err) {
+                    showRegiaBanner("Seleziona il testo JSON e copialo manualmente.", false);
+                }
+            });
+
+                els.regiaResetBtn.addEventListener("click", function () {
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                } catch (err) {
+                    console.error("Errore azzeramento sy_regista_v14:", err);
+                }
+                config = getDefaultConfig();
+                state = getDefaultState();
+                state.messages.push({
+                    id: "msg-welcome-reset-" + Date.now(),
+                    sender: "Centrale Scotland Yard",
+                    role: "system",
+                    text: config.welcomeMessage,
+                    timestamp: formatTime()
+                });
+                saveBundle();
+                populateRegiaForm();
+                renderAll();
+                els.regiaExportBox.classList.add("hidden");
+                showRegiaBanner("Tutti i dati salvati e la sessione sono stati azzerati.", true);
+            });
+
+            // Avvio iniziale
+            saveBundle();
+            renderAll();
+        })();
+    </script>
+</body>
+</html>
